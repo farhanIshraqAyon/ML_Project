@@ -1,0 +1,311 @@
+{
+  "categories": [
+    {
+      "name": "app_usage",
+      "num_files": 49,
+      "total_size_MB": 449.232
+    },
+    {
+      "name": "calendar",
+      "num_files": 28,
+      "total_size_MB": 0.185
+    },
+    {
+      "name": "call_log",
+      "num_files": 49,
+      "total_size_MB": 7.963
+    },
+    {
+      "name": "dinning",
+      "num_files": 31,
+      "total_size_MB": 0.311
+    },
+    {
+      "name": "education",
+      "num_files": 5,
+      "total_size_MB": 0.035
+    },
+    {
+      "name": "EMA",
+      "num_files": 1275,
+      "total_size_MB": 2.488
+    },
+    {
+      "name": "sensing",
+      "num_files": 490,
+      "total_size_MB": 2567.217
+    },
+    {
+      "name": "sms",
+      "num_files": 49,
+      "total_size_MB": 14.407
+    },
+    {
+      "name": "survey",
+      "num_files": 8,
+      "total_size_MB": 0.174
+    }
+  ],
+  "sensing": [
+    {
+      "name": "activity",
+      "num_participants": 49,
+      "total_size_MB": 319.792,
+      "sample_rows": 923982,
+      "sample_columns": [
+        "timestamp",
+        " activity inference"
+      ]
+    },
+    {
+      "name": "audio",
+      "num_participants": 49,
+      "total_size_MB": 1390.176,
+      "sample_rows": 5099116,
+      "sample_columns": [
+        "timestamp",
+        " audio inference"
+      ]
+    },
+    {
+      "name": "bluetooth",
+      "num_participants": 49,
+      "total_size_MB": 52.914,
+      "sample_rows": 8625,
+      "sample_columns": [
+        "time",
+        "MAC",
+        "class_id",
+        "level"
+      ]
+    },
+    {
+      "name": "conversation",
+      "num_participants": 49,
+      "total_size_MB": 1.819,
+      "sample_rows": 4222,
+      "sample_columns": [
+        "start_timestamp",
+        " end_timestamp"
+      ]
+    },
+    {
+      "name": "dark",
+      "num_participants": 49,
+      "total_size_MB": 0.16,
+      "sample_rows": 184,
+      "sample_columns": [
+        "start",
+        "end"
+      ]
+    },
+    {
+      "name": "gps",
+      "num_participants": 49,
+      "total_size_MB": 15.404,
+      "sample_rows": 4316,
+      "sample_columns": [
+        "time",
+        "provider",
+        "network_type",
+        "accuracy",
+        "latitude",
+        "longitude",
+        "altitude",
+        "bearing",
+        "speed",
+        "travelstate"
+      ]
+    },
+    {
+      "name": "phonecharge",
+      "num_participants": 49,
+      "total_size_MB": 0.073,
+      "sample_rows": 75,
+      "sample_columns": [
+        "start",
+        "end"
+      ]
+    },
+    {
+      "name": "phonelock",
+      "num_participants": 49,
+      "total_size_MB": 0.205,
+      "sample_rows": 226,
+      "sample_columns": [
+        "start",
+        "end"
+      ]
+    },
+    {
+      "name": "wifi",
+      "num_participants": 49,
+      "total_size_MB": 733.893,
+      "sample_rows": 507229,
+      "sample_columns": [
+        "time",
+        "BSSID",
+        "freq",
+        "level"
+      ]
+    },
+    {
+      "name": "wifi_location",
+      "num_participants": 49,
+      "total_size_MB": 52.779,
+      "sample_rows": 11221,
+      "sample_columns": [
+        "time",
+        "location"
+      ]
+    }
+  ],
+  "survey": [
+    {
+      "name": "BigFive",
+      "num_respondent_rows": 85,
+      "num_columns": 46
+    },
+    {
+      "name": "FlourishingScale",
+      "num_respondent_rows": 83,
+      "num_columns": 10
+    },
+    {
+      "name": "LonelinessScale",
+      "num_respondent_rows": 83,
+      "num_columns": 22
+    },
+    {
+      "name": "panas",
+      "num_respondent_rows": 85,
+      "num_columns": 20
+    },
+    {
+      "name": "PerceivedStressScale",
+      "num_respondent_rows": 85,
+      "num_columns": 12
+    },
+    {
+      "name": "PHQ-9",
+      "num_respondent_rows": 84,
+      "num_columns": 12
+    },
+    {
+      "name": "psqi",
+      "num_respondent_rows": 84,
+      "num_columns": 21
+    },
+    {
+      "name": "vr_12",
+      "num_respondent_rows": 83,
+      "num_columns": 16
+    }
+  ],
+  "ema": [
+    {
+      "name": "Activity",
+      "num_files": 49
+    },
+    {
+      "name": "Administration response",
+      "num_files": 49
+    },
+    {
+      "name": "Behavior",
+      "num_files": 49
+    },
+    {
+      "name": "Boston Bombing",
+      "num_files": 49
+    },
+    {
+      "name": "Cancelled Classes",
+      "num_files": 49
+    },
+    {
+      "name": "Class",
+      "num_files": 49
+    },
+    {
+      "name": "Class 2",
+      "num_files": 49
+    },
+    {
+      "name": "Comment",
+      "num_files": 49
+    },
+    {
+      "name": "Dartmouth now",
+      "num_files": 49
+    },
+    {
+      "name": "Dimensions",
+      "num_files": 49
+    },
+    {
+      "name": "Dimensions protestors",
+      "num_files": 49
+    },
+    {
+      "name": "Dining Halls",
+      "num_files": 49
+    },
+    {
+      "name": "Events",
+      "num_files": 49
+    },
+    {
+      "name": "Exercise",
+      "num_files": 49
+    },
+    {
+      "name": "Green Key 1",
+      "num_files": 49
+    },
+    {
+      "name": "Green Key 2",
+      "num_files": 49
+    },
+    {
+      "name": "Lab",
+      "num_files": 49
+    },
+    {
+      "name": "Mood",
+      "num_files": 49
+    },
+    {
+      "name": "Mood 1",
+      "num_files": 49
+    },
+    {
+      "name": "Mood 2",
+      "num_files": 49
+    },
+    {
+      "name": "PAM",
+      "num_files": 49
+    },
+    {
+      "name": "QR_Code",
+      "num_files": 49
+    },
+    {
+      "name": "Sleep",
+      "num_files": 49
+    },
+    {
+      "name": "Social",
+      "num_files": 49
+    },
+    {
+      "name": "Stress",
+      "num_files": 49
+    },
+    {
+      "name": "Study Spaces",
+      "num_files": 49
+    }
+  ]
+}
