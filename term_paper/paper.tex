@@ -1,0 +1,109 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{TODO: Title Here}
+
+\author{
+  \IEEEauthorblockN{Author One, Author Two, Author Three}
+  \IEEEauthorblockA{Department of Computer Science and Engineering\\
+  Islamic University of Technology (IUT)\\
+  Email: TODO@iut-dhaka.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+TODO
+\end{abstract}
+
+\begin{IEEEkeywords}
+TODO
+\end{IEEEkeywords}
+
+\section{Introduction}
+TODO
+
+\section{Related Work}
+TODO
+
+\section{Dataset}
+\label{sec:dataset}
+TODO
+
+\begin{table}[t]
+\caption{Sensor Modality Blocks}
+\label{tab:modalities}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Modality & Source streams \\
+\midrule
+A -- Physiological (proxy) & TODO \\
+B -- Behavioral            & TODO \\
+C -- Environmental         & TODO \\
+D -- Fused                 & A $\cup$ B $\cup$ C \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+TODO
+
+\begin{equation}
+\label{eq:macrof1}
+F1_{\text{macro}} = \frac{1}{K}\sum_{k=1}^{K} F1_k
+\end{equation}
+
+\section{Results}
+TODO
+
+\begin{table}[t]
+\caption{Main Results (Test Set)}
+\label{tab:results}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Modality & Accuracy & Macro-F1 & TODO metric \\
+\midrule
+Majority-class baseline & -- & TODO & TODO & TODO \\
+Logistic Regression & TODO & TODO & TODO & TODO \\
+SVM (RBF)            & TODO & TODO & TODO & TODO \\
+Random Forest        & TODO & TODO & TODO & TODO \\
+KNN                  & TODO & TODO & TODO & TODO \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+% \includegraphics[width=\columnwidth]{confusion_matrix_best.png}
+\caption{Confusion matrix for the best-performing model/modality combination.}
+\label{fig:confusion}
+\end{figure}
+
+\section{Discussion}
+TODO
+
+\subsection{Limitations}
+TODO
+
+\section{Conclusion}
+TODO
+
+\section*{AI Usage Statement}
+TODO
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
