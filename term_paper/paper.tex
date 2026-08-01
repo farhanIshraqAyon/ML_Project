@@ -8,37 +8,94 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{caption}
+
+\graphicspath{{figures/}}
 
 \begin{document}
 
-\title{TODO: Title Here}
+\title{Predicting Daily Stress of Students Using a Multimodal Machine Learning Approach from Smartphone Sensor Data}
 
 \author{
-  \IEEEauthorblockN{Author One, Author Two, Author Three}
+  \IEEEauthorblockN{Md. Ashraful Islam, Zannatul Ferdous Maliha, Farhan Ishraq Ayon}
   \IEEEauthorblockA{Department of Computer Science and Engineering\\
   Islamic University of Technology (IUT)\\
-  Email: TODO@iut-dhaka.edu}
+  Email: ashrafulislam42@iut-dhaka.edu}
 }
 
 \maketitle
 
 \begin{abstract}
-TODO
+Mental health issues, particularly stress, are widespread among university students and are traditionally assessed through self-report surveys that are sparse and prone to recall bias. This study investigates whether a student's daily stress state can instead be predicted from passively collected smartphone sensor data, and whether \emph{fusing} multiple sensing modalities improves prediction over any single modality alone. Using the StudentLife dataset, we engineer daily features from activity, communication, device-usage, mobility, and environmental sensing streams, grouped into three modality blocks (Physiological-proxy, Behavioral, Environmental) plus a Fused block. Four classifiers -- Logistic Regression, SVM, Random Forest, and KNN -- are benchmarked across all four feature blocks under two evaluation protocols: a \emph{record-wise} split, where a student's data can appear in both training and test sets, and a \emph{subject-wise} split, where no test student is seen during training. Fusion improves macro-F1 under the record-wise protocol (0.443 vs.\ 0.420 for the best single modality, against a majority-class floor of 0.224), but this advantage disappears -- and slightly reverses -- under the subject-wise protocol (0.354 vs.\ 0.372). This shows that record-wise evaluation systematically overstates real-world performance, and that subject-wise validation is the appropriate metric for judging deployability to unseen students.
 \end{abstract}
 
 \begin{IEEEkeywords}
-TODO
+Stress detection, smartphone sensing, multimodal learning, student mental health, behavioral science
 \end{IEEEkeywords}
 
 \section{Introduction}
-TODO
+Mental health challenges such as stress are increasingly common among university students and carry a negative impact on academic performance and overall well-being. Traditional stress-assessment techniques, such as periodic surveys, are limited by recall bias and cannot capture how stress fluctuates day to day. Passive smartphone sensing offers an alternative: phones can continuously and unobtrusively log signals related to physical activity, communication, device usage, and mobility, without requiring any active input from the student.
+
+This work uses the StudentLife dataset, which combines continuous passive sensor data with Ecological Momentary Assessment (EMA) survey responses collected from students at Dartmouth College. Prior studies using this and similar datasets have largely focused on a single sensing modality, or have evaluated models with a naive random train/test split in which the same student's data can appear in both sets. Because StudentLife consists of repeated daily measurements per student, such a split lets a model succeed by memorizing an individual's habitual routine rather than learning a generalizable relationship between behavior and stress -- producing an overly optimistic estimate of real-world performance.
+
+We investigate two questions: (1) does combining multiple smartphone sensing modalities improve daily stress prediction over any single modality, and (2) does that improvement generalize to students the model has never seen? We extract daily behavioral features from activity, device interaction, communication, mobility, and environmental sensing streams, and evaluate four machine learning models under both a record-wise and a subject-wise evaluation protocol to answer these questions honestly.
 
 \section{Related Work}
-TODO
+% NOTE TO AUTHORS: this section must be rewritten with real, independently
+% verified citations before submission -- do not let an AI model fill this
+% in for you. Each claim below (participant counts, accuracy figures) must
+% be checked against the actual published paper via Google Scholar / IEEE
+% Xplore / ACM DL, and the corresponding BibTeX entry added to
+% references.bib. Placeholders are marked with [CITATION NEEDED].
+
+Early work established that phone- and wearable-derived behavioral signals correlate with self-reported stress. \cite{sano2013stress} combined wearable physiological sensing with phone usage patterns (calls, SMS, screen on/off) to classify self-reported stress, showing that activity level and communication patterns track reported stress. \cite{bogomolov2014daily} extended this to a purely phone-based setting, showing that daily stress could be recognized from call/SMS behavior combined with individual personality traits, without requiring a wearable sensor. Related work on depression has similarly leveraged passive signals: \cite{saeb2015mobile} linked GPS-derived mobility and phone-usage features to depressive symptom severity, showing that changes in smartphone mobility traces alone could track fluctuations in depressive state.
+
+[CITATION NEEDED -- feature-based vs.\ deep-learning approaches to affect/stress recognition from mobile sensor data.]
+
+[CITATION NEEDED -- personalized vs.\ subject-independent (leave-one-subject-out) evaluation protocols in mobile sensing / affective computing, and the leakage risk of naive random splits on repeated-measures data.]
+
+[CITATION NEEDED -- at least 5 additional peer-reviewed sources spanning: smartphone-sensing mood/stress studies beyond the above, class-imbalance handling in physiological/behavioral classification, and StudentLife-specific follow-up studies.]
+
+This study differs from the prior work above in two respects: it directly compares three passively-sensed modality blocks against their fusion using the same models and features, and it evaluates every (model, modality) combination under both a record-wise and a subject-wise protocol, making the personalization-vs-generalization gap an explicit, measured result rather than an unexamined assumption.
 
 \section{Dataset}
 \label{sec:dataset}
-TODO
+
+\subsection{Study and Data Source}
+This study uses the StudentLife dataset~\cite{wang2014studentlife}, collected at Dartmouth College in 2013, in which 49 students carried instrumented Android smartphones over a 10-week academic term. The phones passively logged continuous sensor data covering physical activity, ambient conversation, screen-dark episodes, phone lock/unlock events, charging events, GPS location, Bluetooth co-location scans, and WiFi access-point visibility, alongside periodic EMA prompts in which participants self-reported their mood and stress state.
+
+The unit of analysis is the \emph{student-day}: the pair (participant ID, calendar date). All raw sensor events for a given student on a given day are aggregated into a single row of daily summary features, paired with that student's mean self-reported stress severity for the same day.
+
+\subsection{Data Quality and Preprocessing}
+Two data-quality issues were identified and corrected during preprocessing. First, the GPS log files contain a trailing comma, which introduces a spurious eleventh, unnamed column; under pandas' default settings this causes the first column to be treated as an index, shifting every subsequent column left by one position, so that latitude values are silently read as longitude and the derived travel-distance feature collapses toward zero variance. This was corrected by explicitly disabling index inference (\texttt{index\_col=False}) on load. Second, column headers in several sensor files contained leading whitespace, which was stripped on load to prevent silent column-matching failures.
+
+For event-based sensor streams (calls, SMS, conversations, Bluetooth), a day with no logged events was encoded as zero rather than treated as missing, since the absence of an event is itself informative and not a data-collection gap. Duplicate rows were removed, and only student-days with at least one valid stress EMA response were retained, since a day without a label cannot contribute to supervised classification.
+
+\subsection{Feature Engineering}
+Each raw sensor stream is reduced to daily summary statistics per student:
+\begin{itemize}
+  \item \textbf{Activity inference}: sample counts, active ratio.
+  \item \textbf{Screen-dark episodes} and \textbf{overnight charging episodes}: total minutes, bout count, longest bout (sleep/rest proxies).
+  \item \textbf{Conversation} and \textbf{phone-lock episodes}: total minutes, bout count.
+  \item \textbf{GPS}: daily distance traveled, number of fixes, latitude/longitude spread.
+  \item \textbf{Bluetooth}: scan count, unique devices seen (co-location proxy).
+  \item \textbf{WiFi}: location entropy, indoor ratio.
+  \item \textbf{SMS and call logs}: counts, call duration.
+\end{itemize}
+
+\subsection{Target Variable}
+The EMA stress prompt has five response options, but the raw numeric option code does not correspond to stress severity in order -- a higher code does not always mean higher stress. Each response was therefore first remapped onto a monotonic severity scale from 0 (least stressed) to 4 (most stressed). All of a student's remapped responses on a given day were then averaged into a single daily stress-severity score, which was binned into three ordered classes: \textbf{Low} (score $\leq 1.0$), \textbf{Moderate} ($1.0 < \text{score} \leq 2.5$), and \textbf{High} (score $> 2.5$). These three classes are the target for all classification experiments. The self-reported EMA \texttt{Sleep} field was deliberately excluded as a feature, since it is collected alongside the self-reported stress label and would leak shared self-report method variance into the target.
+
+\subsection{Final Sample}
+After cleaning, the dataset contains 1{,}216 student-days from 48 students (median 25 days per student). After removing identifier and label columns, 25 features remain for model training, grouped into the four modality blocks in Table~\ref{tab:modalities}. The target classes are imbalanced -- Moderate stress accounts for 50.6\% of student-days (Fig.~\ref{fig:classbalance}), an imbalance ratio of 2.53:1 against the smallest class -- which directly motivates the metric choices in Section~\ref{sec:methodology}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{fig_class_balance}
+\caption{Distribution of the daily stress-class target across 1{,}216 student-days. Moderate is the majority class at 50.6\%, giving a majority-class accuracy floor that any real model must clear.}
+\label{fig:classbalance}
+\end{figure}
 
 \begin{table}[t]
 \caption{Sensor Modality Blocks}
@@ -48,59 +105,204 @@ TODO
 \toprule
 Modality & Source streams \\
 \midrule
-A -- Physiological (proxy) & TODO \\
-B -- Behavioral            & TODO \\
-C -- Environmental         & TODO \\
+A -- Physiological (proxy) & Activity, screen-dark, phone charge \\
+B -- Behavioral            & Conversation, phone lock, SMS, call log \\
+C -- Environmental         & GPS, Bluetooth, WiFi location \\
 D -- Fused                 & A $\cup$ B $\cup$ C \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Fig.~\ref{fig:corrmatrix} shows the Pearson correlation between all engineered features. Several within-stream feature pairs are strongly collinear (e.g., \texttt{phonelock\_minutes} and \texttt{phonelock\_count}, $r=0.78$; \texttt{dark\_minutes} and \texttt{dark\_longest\_min}, $r=0.86$), which is expected since they are different aggregations of the same underlying bout structure; this redundancy is a factor in interpreting the Random Forest feature-importance results in Section~\ref{sec:featimp}. Critically, no individual feature correlates strongly with \texttt{stress\_severity} itself -- the strongest is \texttt{indoor\_ratio} at $r=0.14$ -- which foreshadows the modest absolute performance of every model in Section~\ref{sec:results}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_corr_matrix}
+\caption{Pearson correlation matrix across all 25 engineered features plus the continuous stress-severity score. No individual feature correlates strongly with stress severity (max $|r|=0.14$), motivating a multimodal, multi-feature modeling approach over any single hand-picked predictor.}
+\label{fig:corrmatrix}
+\end{figure*}
+
 \section{Methodology}
-TODO
+\label{sec:methodology}
+
+\subsection{Modality Blocks}
+The engineered features are grouped into four modalities, summarized in Table~\ref{tab:modalities}. Modality A contains activity- and rest-related features (a physiological \emph{proxy}, since StudentLife has no true physiological sensor such as heart rate or skin conductance); Modality B contains phone-usage and communication features; Modality C contains mobility and ambient social-context features; Modality D concatenates all three (25 features total). \texttt{stress\_severity} and \texttt{stress\_responses} are excluded from every block to prevent target leakage.
+
+\subsection{Models}
+Four classifiers with distinct inductive biases were benchmarked: Logistic Regression (L2-regularized, interpretable linear baseline), Support Vector Machine with an RBF kernel (non-linear decision boundaries), Random Forest (non-linear feature interactions, yields feature importances), and K-Nearest Neighbors ($k=15$, non-parametric distance-based benchmark). All features were standardized (zero mean, unit variance) inside a scikit-learn \texttt{Pipeline}~\cite{pedregosa2011scikitlearn}, so scaling parameters are fit only on training folds and never see validation or test data. A fixed random seed (42) was used throughout for splits, cross-validation shuffling, and every estimator.
+
+Class imbalance was handled via \texttt{class\_weight="balanced"} (Random Forest uses \texttt{balanced\_subsample}), which reweights the loss function rather than resampling or duplicating rows. KNN has no such parameter and instead uses distance-weighted voting.
+
+\subsection{Evaluation Protocols}
+\label{sec:protocols}
+Rows in this dataset are repeated measures -- each of 48 students contributes roughly 25 days. A single random stratified train/test split would place the same student on both sides of the split, letting a model score well by recognizing an individual's habitual routine rather than learning anything general about stress. To expose this, every (model, modality) combination was evaluated under \emph{two} protocols:
+
+\begin{itemize}
+  \item \textbf{Record-wise}: a stratified random 75/25 train/test split (912/304 rows) combined with stratified 5-fold cross-validation. 45 of 48 students appear on both sides of the split by construction -- this measures a \emph{personalized} setting, i.e.\ predicting today's state for a student the model already has history on.
+  \item \textbf{Subject-wise}: a group-based split by student ID (994/222 rows, 36 train / 12 test students, grouped 5-fold cross-validation), so that no test student's data is ever seen during training. This measures a \emph{deployable} setting, i.e.\ generalization to a brand-new student.
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+Because the target is imbalanced (Section~\ref{sec:dataset}), raw accuracy can be misleading: a classifier that always predicts the majority class (``Moderate'') scores 50.6\% accuracy with zero learning. Macro-F1 (Eq.~\ref{eq:macrof1}) was therefore used as the primary metric, since it weights all three classes equally and cannot be gamed by majority-class guessing. Accuracy, per-class precision, and per-class recall are also reported for completeness. Three \texttt{DummyClassifier} baselines (most-frequent, stratified, uniform) were measured to establish the floor any real model must clear.
 
 \begin{equation}
 \label{eq:macrof1}
 F1_{\text{macro}} = \frac{1}{K}\sum_{k=1}^{K} F1_k
 \end{equation}
 
+\subsection{Feature Importance}
+For the fused feature set, Random Forest feature importance was analyzed two ways: impurity-based importance (\texttt{feature\_importances\_}), and permutation importance on held-out data, which measures the actual drop in macro-F1 when a feature is randomly shuffled and is less biased toward high-cardinality continuous features.
+
 \section{Results}
-TODO
+\label{sec:results}
+
+\subsection{Baseline}
+Table~\ref{tab:baseline} reports the three dummy-classifier baselines. The most-frequent strategy sets the headline floor: any model must beat accuracy 0.5066 and macro-F1 0.2242 to demonstrate real learning.
 
 \begin{table}[t]
-\caption{Main Results (Test Set)}
-\label{tab:results}
+\caption{Baseline (Dummy Classifier) Performance}
+\label{tab:baseline}
 \centering
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-Model & Modality & Accuracy & Macro-F1 & TODO metric \\
+Strategy & Accuracy & Macro-F1 \\
 \midrule
-Majority-class baseline & -- & TODO & TODO & TODO \\
-Logistic Regression & TODO & TODO & TODO & TODO \\
-SVM (RBF)            & TODO & TODO & TODO & TODO \\
-Random Forest        & TODO & TODO & TODO & TODO \\
-KNN                  & TODO & TODO & TODO & TODO \\
+Most-frequent (always ``Moderate'') & \textbf{0.5066} & 0.2242 \\
+Stratified (random, class-proportional) & 0.3980 & 0.3452 \\
+Uniform (random) & 0.3059 & 0.2927 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Full Benchmark Grid}
+Fig.~\ref{fig:macrof1grid} shows record-wise and subject-wise cross-validated macro-F1 for all 16 (model, modality) combinations. Under record-wise CV, the Fused modality with SVM (RBF) achieves the best result (0.443); under subject-wise CV, the Environmental modality with SVM (RBF) is best (0.372), and the Fused modality no longer leads.
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[b]{\textwidth}
+  \includegraphics[width=\textwidth]{fig_macrof1_recordwise}
+  \caption{Record-wise 5-fold CV (personalized setting).}
+  \label{fig:macrof1_record}
+\end{subfigure}
+\vspace{4pt}
+\begin{subfigure}[b]{\textwidth}
+  \includegraphics[width=\textwidth]{fig_macrof1_subjectwise}
+  \caption{Subject-wise 5-fold CV (deployment setting).}
+  \label{fig:macrof1_subject}
+\end{subfigure}
+\caption{Cross-validated macro-F1 for all four models across all four modalities, under both evaluation protocols. The dashed line marks the majority-class macro-F1 floor (0.224). Ranking across modalities and models shifts between the two protocols.}
+\label{fig:macrof1grid}
+\end{figure*}
+
+\subsection{The Fusion Hypothesis Test}
+Table~\ref{tab:hypothesis} and Fig.~\ref{fig:fusionhyp} isolate the modality effect from model choice by averaging macro-F1 across all four models per modality, then compare the best single modality against the fused block under each protocol. This is the paper's central result.
+
+\begin{table}[t]
+\caption{Fusion Hypothesis Test: Best Single Modality vs.\ Fused}
+\label{tab:hypothesis}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Protocol & Best single & Fused & $\Delta$ \\
+\midrule
+Record-wise  & C: Environmental (0.420) & \textbf{0.443} & $+0.024$ (+5.6\%) \\
+Subject-wise & C: Environmental (0.372) & 0.354 & $-0.016$ ($-4.3$\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[t]
 \centering
-% \includegraphics[width=\columnwidth]{confusion_matrix_best.png}
-\caption{Confusion matrix for the best-performing model/modality combination.}
-\label{fig:confusion}
+\includegraphics[width=\columnwidth]{fig_fusion_hypothesis}
+\caption{Mean macro-F1 across all four models, single modalities vs.\ fusion, under both protocols. Fusion (D) beats the best single modality under record-wise CV but not under subject-wise CV.}
+\label{fig:fusionhyp}
 \end{figure}
 
+Under record-wise evaluation, fusion supports hypothesis H1: the Fused block outperforms the best single modality by 5.6\%. Under subject-wise evaluation -- the realistic deployment scenario -- the same comparison reverses: the Fused block underperforms the best single modality (Environmental) by 4.3\%. \textbf{The fusion advantage exists only under record-wise evaluation and disappears once no test student has been seen during training.}
+
+\subsection{Confusion Matrix Analysis}
+Fig.~\ref{fig:confusion} shows the confusion matrix for the best model within each modality on the held-out record-wise test set. The overall best cell, Fused $\times$ SVM (RBF), reaches macro-F1 = 0.383 with per-class precision/recall reported in Table~\ref{tab:perclass}. Its accuracy (0.388) is actually \emph{below} the majority-class floor (0.5066) -- unlike the single-modality Random Forest models, which lean heavily on predicting ``Moderate'' (60--76\% of Moderate rows correctly, but near-zero recall on Low/High). The Fused SVM instead distributes predictions more evenly across all three classes, trading away some easy majority-class accuracy to recover the minority Low and High classes, which is precisely why macro-F1 rather than accuracy is the correct metric for this task.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_confusion_matrices}
+\caption{Confusion matrices for the best (CV macro-F1) model within each modality, evaluated on the held-out record-wise test set. Panel D (Fused $\times$ SVM) is the overall best cell.}
+\label{fig:confusion}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Per-Class Performance, Fused $\times$ SVM (RBF), Record-Wise Test Set ($n=304$)}
+\label{tab:perclass}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class & Precision & Recall & F1 & Support \\
+\midrule
+Low      & 0.292 & 0.459 & 0.357 & 61 \\
+Moderate & 0.519 & 0.351 & 0.419 & 154 \\
+High     & 0.346 & 0.405 & 0.373 & 89 \\
+\midrule
+Accuracy & \multicolumn{3}{c}{0.388} & 304 \\
+Macro avg & 0.386 & 0.405 & 0.383 & 304 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:results} additionally reports per-model test-set performance restricted to the Fused modality, complementing the CV results in Fig.~\ref{fig:macrof1grid}.
+
+\begin{table}[t]
+\caption{Fused-Modality Test-Set Performance by Model}
+\label{tab:results}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Modality & Accuracy & Macro-F1 \\
+\midrule
+Majority-class baseline & -- & 0.5066 & 0.2242 \\
+Logistic Regression & Fused (D) & 0.3553 & 0.3551 \\
+SVM (RBF)            & Fused (D) & 0.3882 & 0.3828 \\
+Random Forest        & Fused (D) & 0.5230 & 0.4183 \\
+KNN                  & Fused (D) & 0.4967 & 0.3605 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Feature Importance}
+\label{sec:featimp}
+Fig.~\ref{fig:featimp} shows impurity-based and permutation importance from the fused Random Forest. Environmental features dominate both rankings: \texttt{bluetooth\_unique\_devices}, \texttt{bluetooth\_scans}, and \texttt{gps\_points} are the top three by permutation importance, consistent with Environmental being the strongest single modality under subject-wise evaluation (Section 5.3). \texttt{activity\_samples} (Physiological) and \texttt{phonelock\_minutes} (Behavioral) are the strongest contributors outside the Environmental block.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_feature_importance}
+\caption{Random Forest feature importance on the fused feature set, colored by source modality. Left: impurity-based (Gini). Right: permutation importance (held-out macro-F1 drop). Environmental features dominate both rankings.}
+\label{fig:featimp}
+\end{figure*}
+
 \section{Discussion}
-TODO
+Fusion improves performance under record-wise evaluation but not under subject-wise evaluation. Concatenating all three modality blocks roughly triples feature dimensionality without a proportionate increase in real signal -- recall from Fig.~\ref{fig:corrmatrix} that no individual feature correlates with stress severity above $r=0.14$. That extra capacity gives the model room to fit individual students' idiosyncratic routines rather than a generalizable stress pattern; when a test student's data was already seen during training (record-wise), that memorization is rewarded, but when the test student is genuinely new (subject-wise), the same capacity is only variance, and can hurt more than it helps. \textbf{Fusion here appears to buy personalization, not generalization} -- a distinction that a single, naive train/test split can never reveal, and which is the central methodological argument of this paper.
+
+The Environmental modality (GPS mobility, Bluetooth co-location, WiFi place diversity) is the strongest single modality, especially for unseen students. This modality answers "where does this student go and who is nearby," and such routine-level behavioral shifts under stress appear to generalize more consistently across different people than exact phone-usage habits do. The Physiological-proxy modality is the weakest, which should be read as a limitation of what a 2013 smartphone-only study could measure (no heart-rate or skin-conductance sensor) rather than evidence that physiological signals are inherently uninformative for stress.
+
+Are the absolute numbers good? Macro-F1 in the mid-0.3s to low-0.4s against a 0.224 majority-class floor is a real but modest effect. Passive smartphone sensing, on its own, appears to be a comparatively weak instrument for predicting momentary self-reported stress -- a conclusion already signaled by the weak feature-level correlations in Fig.~\ref{fig:corrmatrix} before any model was fit. Reporting these numbers plainly, rather than tuning until an arbitrary threshold is crossed, is the more scientifically honest choice.
 
 \subsection{Limitations}
-TODO
+\begin{itemize}
+  \item \textbf{No true physiological channel.} Modality A is a reconstructed proxy from screen-dark bouts and charging episodes, not an actual heart-rate or EDA sensor; a study with real physiological instrumentation could plausibly invert the modality ranking found here.
+  \item \textbf{Small, single-site sample.} 48 students from one university over one 10-week term (2013); findings may not generalize to other populations, cultures, or device ecosystems.
+  \item \textbf{Weak feature-level signal.} The strongest individual feature-to-stress correlation is only $r=0.14$, which caps how much any classical model can extract regardless of tuning.
+  \item \textbf{No hyperparameter search.} Models were run with fixed, reasonable defaults rather than an exhaustive tuning procedure; absolute numbers may shift modestly with tuning, though the record-wise vs.\ subject-wise comparison is expected to be robust to this, since the same tuning gap would apply to both protocols.
+  \item \textbf{Self-report ground truth.} The stress label itself is a subjective EMA response, subject to the same recall and honesty biases the passive-sensing approach was meant to avoid, though at much finer time granularity than a retrospective survey.
+\end{itemize}
 
 \section{Conclusion}
-TODO
+This study tested whether fusing multiple smartphone sensing modalities improves daily stress classification over any single modality, and whether that improvement generalizes to unseen students. Under a record-wise evaluation protocol, where a student's data can appear in both training and test sets, fusion improves macro-F1 by 5.6\% over the best single modality, nearly doubling the majority-class macro-F1 floor. However, under a subject-wise protocol, where no test student is seen during training, the fusion advantage disappears and slightly reverses (\,$-4.3\%$\,). This indicates that record-wise evaluation on repeated-measures sensing data systematically overstates real-world performance by rewarding personalization rather than generalization, and that subject-wise validation is the appropriate metric for judging whether a stress-detection model is deployable to new users. Among individual modalities, Environmental sensing (mobility and co-location) is consistently the strongest and most generalizable signal, while the Physiological proxy -- limited by the absence of a true physiological sensor in the underlying dataset -- is the weakest. Future work with wearable-grade physiological sensing, larger and more diverse cohorts, and personalization techniques that explicitly separate individual baseline from within-person change could further clarify how much of the record-wise fusion gain is recoverable in deployment.
 
 \section*{AI Usage Statement}
+% NOTE TO AUTHORS: fill this in truthfully and specifically before
+% submission -- state exactly which tools were used, for which parts of
+% the work (e.g. code scaffolding, prose editing, LaTeX formatting), and
+% confirm that all results, citations, and interpretations were verified
+% by the authors. Do not leave this as a generic/boilerplate statement.
 TODO
 
 \bibliographystyle{IEEEtran}
