@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path(r"C:\Users\User\.cache\kagglehub\datasets\dartweichen\student-life\versions\1\dataset")
+ROOT = Path.home() / ".cache/kagglehub/datasets/dartweichen/student-life/versions/1/dataset"
 
 def count_lines(f):
     with open(f, encoding="utf-8", errors="ignore") as fh:

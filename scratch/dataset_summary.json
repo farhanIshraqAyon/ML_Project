@@ -1,6 +1,11 @@
 {
   "categories": [
     {
+      "name": "EMA",
+      "num_files": 1275,
+      "total_size_MB": 2.488
+    },
+    {
       "name": "app_usage",
       "num_files": 49,
       "total_size_MB": 449.232
@@ -26,11 +31,6 @@
       "total_size_MB": 0.035
     },
     {
-      "name": "EMA",
-      "num_files": 1275,
-      "total_size_MB": 2.488
-    },
-    {
       "name": "sensing",
       "num_files": 490,
       "total_size_MB": 2567.217
@@ -51,7 +51,7 @@
       "name": "activity",
       "num_participants": 49,
       "total_size_MB": 319.792,
-      "sample_rows": 923982,
+      "sample_rows": 723658,
       "sample_columns": [
         "timestamp",
         " activity inference"
@@ -61,7 +61,7 @@
       "name": "audio",
       "num_participants": 49,
       "total_size_MB": 1390.176,
-      "sample_rows": 5099116,
+      "sample_rows": 3407112,
       "sample_columns": [
         "timestamp",
         " audio inference"
@@ -71,7 +71,7 @@
       "name": "bluetooth",
       "num_participants": 49,
       "total_size_MB": 52.914,
-      "sample_rows": 8625,
+      "sample_rows": 11898,
       "sample_columns": [
         "time",
         "MAC",
@@ -83,7 +83,7 @@
       "name": "conversation",
       "num_participants": 49,
       "total_size_MB": 1.819,
-      "sample_rows": 4222,
+      "sample_rows": 870,
       "sample_columns": [
         "start_timestamp",
         " end_timestamp"
@@ -93,7 +93,7 @@
       "name": "dark",
       "num_participants": 49,
       "total_size_MB": 0.16,
-      "sample_rows": 184,
+      "sample_rows": 96,
       "sample_columns": [
         "start",
         "end"
@@ -103,7 +103,7 @@
       "name": "gps",
       "num_participants": 49,
       "total_size_MB": 15.404,
-      "sample_rows": 4316,
+      "sample_rows": 3847,
       "sample_columns": [
         "time",
         "provider",
@@ -121,7 +121,7 @@
       "name": "phonecharge",
       "num_participants": 49,
       "total_size_MB": 0.073,
-      "sample_rows": 75,
+      "sample_rows": 73,
       "sample_columns": [
         "start",
         "end"
@@ -131,7 +131,7 @@
       "name": "phonelock",
       "num_participants": 49,
       "total_size_MB": 0.205,
-      "sample_rows": 226,
+      "sample_rows": 197,
       "sample_columns": [
         "start",
         "end"
@@ -141,7 +141,7 @@
       "name": "wifi",
       "num_participants": 49,
       "total_size_MB": 733.893,
-      "sample_rows": 507229,
+      "sample_rows": 219180,
       "sample_columns": [
         "time",
         "BSSID",
@@ -153,7 +153,7 @@
       "name": "wifi_location",
       "num_participants": 49,
       "total_size_MB": 52.779,
-      "sample_rows": 11221,
+      "sample_rows": 40857,
       "sample_columns": [
         "time",
         "location"
@@ -177,9 +177,9 @@
       "num_columns": 22
     },
     {
-      "name": "panas",
-      "num_respondent_rows": 85,
-      "num_columns": 20
+      "name": "PHQ-9",
+      "num_respondent_rows": 84,
+      "num_columns": 12
     },
     {
       "name": "PerceivedStressScale",
@@ -187,9 +187,9 @@
       "num_columns": 12
     },
     {
-      "name": "PHQ-9",
-      "num_respondent_rows": 84,
-      "num_columns": 12
+      "name": "panas",
+      "num_respondent_rows": 85,
+      "num_columns": 20
     },
     {
       "name": "psqi",

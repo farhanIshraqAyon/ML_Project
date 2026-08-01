@@ -2,7 +2,7 @@ import os
 import pandas as pd
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\User\.cache\kagglehub\datasets\dartweichen\student-life\versions\1\dataset")
+ROOT = Path.home() / ".cache/kagglehub/datasets/dartweichen/student-life/versions/1/dataset"
 
 summary_rows = []
 
