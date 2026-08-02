@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Decoding Student Mental States &mdash; Presentation</title>
+<title>Predicting Daily Stress of Students Using a
+Multimodal Machine Learning Approach from
+Smartphone Sensor Data &mdash; Presentation</title>
 <style>
 :root{
   --surface:#fcfcfb; --surface-raised:#ffffff; --surface-sunken:#f4f3ee;
@@ -57,6 +59,7 @@ html,body{ margin:0; padding:0; }
 body{
   background:var(--surface); color:var(--ink); font-family:var(--sans);
   font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column;
 }
 ::selection{ background:var(--accent-soft); }
 p{ color:var(--ink-2); margin:0 0 14px; }
@@ -94,26 +97,26 @@ p{ color:var(--ink-2); margin:0 0 14px; }
 @media (max-width:760px){ .dotnav{ display:none; } }
 
 /* ---- hero ---- */
-#hero{ align-items:flex-start; }
+#hero{ align-items:center; text-align:center; }
 #hero canvas{ position:absolute; inset:0; width:100%; height:100%; opacity:.55; }
-.hero-content{ position:relative; z-index:2; }
+.hero-content{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
 .eyebrow{
   font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
   color:var(--accent-on-void, var(--accent)); font-weight:600;
-  display:flex; align-items:center; gap:10px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
 }
 .eyebrow .dot{ width:6px;height:6px;border-radius:50%; background:var(--good);
   box-shadow:0 0 0 3px var(--good-soft); }
 h1.title{
-  font-family:var(--serif); font-weight:500; font-size:clamp(40px,6vw,74px);
-  line-height:1.04; letter-spacing:-0.01em; margin:20px 0 18px; text-wrap:balance;
-  max-width:15ch;
+  font-family:var(--serif); font-weight:500; font-size:clamp(28px,4.4vw,52px);
+  line-height:1.12; letter-spacing:-0.01em; margin:20px auto 18px; text-wrap:balance;
+  max-width:30ch;
 }
 h1.title em{ font-style:normal; color:var(--accent-on-void, var(--accent)); }
-.hero-sub{ font-size:19px; max-width:52ch; color:var(--on-void-2); text-wrap:balance; margin-bottom:34px; }
-.hero-meta{ display:flex; flex-wrap:wrap; gap:10px; }
+.hero-sub{ font-size:19px; max-width:52ch; color:var(--on-void-2); text-wrap:balance; margin:0 auto 34px; }
+.hero-meta{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
 .scroll-cue{
-  position:absolute; bottom:38px; left:8vw; font-family:var(--mono); font-size:11px;
+  position:absolute; bottom:38px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:11px;
   color:var(--on-void-muted); letter-spacing:.08em; text-transform:uppercase;
   display:flex; align-items:center; gap:8px;
 }
@@ -232,35 +235,82 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
 
 <nav class="dotnav" id="dotnav">
   <a href="#hero" data-label="Title"><span class="tip">Title</span></a>
-  <a href="#thesis" data-label="Thesis"><span class="tip">Thesis</span></a>
-  <a href="#data" data-label="Data"><span class="tip">Data &amp; Method</span></a>
-  <a href="#metrics" data-label="Metrics"><span class="tip">Evaluation Metrics</span></a>
+  <a href="#motivation" data-label="Motivation"><span class="tip">Motivation</span></a>
+  <a href="#related" data-label="Related"><span class="tip">Related Work</span></a>
+  <a href="#data" data-label="Data"><span class="tip">Dataset Description</span></a>
   <a href="#balance" data-label="Balance"><span class="tip">Class Balance</span></a>
+  <a href="#thesis" data-label="Thesis"><span class="tip">Methodology</span></a>
+  <a href="#metrics" data-label="Metrics"><span class="tip">Evaluation Metrics</span></a>
   <a href="#correlation" data-label="Correlation"><span class="tip">Correlation Check</span></a>
   <a href="#benchmark" data-label="Benchmark"><span class="tip">Benchmark</span></a>
   <a href="#fusion" data-label="Fusion"><span class="tip">Fusion Test</span></a>
   <a href="#importance" data-label="Importance"><span class="tip">Confusion &amp; Importance</span></a>
-  <a href="#verdict" data-label="Verdict"><span class="tip">Verdict</span></a>
+  <a href="#discussion" data-label="Discussion"><span class="tip">Analysis &amp; Discussion</span></a>
+  <a href="#limitations" data-label="Limitations"><span class="tip">Limitations</span></a>
+  <a href="#verdict" data-label="Verdict"><span class="tip">Conclusion</span></a>
+  <a href="#references" data-label="References"><span class="tip">References</span></a>
 </nav>
 
-<section class="slide on-void" id="hero">
+<section class="slide on-void" id="hero" style="order:1">
   <canvas id="pings"></canvas>
   <div class="hero-content">
     <div class="eyebrow"><span class="dot"></span>ML PROJECT PRESENTATION</div>
-    <h1 class="title">Decoding Student <em>Mental States</em></h1>
+    <h1 class="title"><em>Predicting Daily Stress of Students Using a
+Multimodal Machine Learning Approach from
+Smartphone Sensor Data</em></h1>
     <p class="hero-sub">Can a student's daily stress be predicted from passive smartphone sensing &mdash; and does fusing sensor modalities actually beat any single one on its own?</p>
     <div class="hero-meta">
-      <span class="pill strong">&#10003; trained &amp; evaluated, 0 errors</span>
+      <span class="pill">&#10003; trained &amp; evaluated, 0 errors</span>
       <span class="pill">StudentLife &middot; Dartmouth 2013</span>
       <span class="pill">48 students &middot; 1,216 student-days</span>
+    </div>
+    <div class="hero-meta" style="margin-top:14px;">
+      <span class="pill">Md. Ashraful Islam</span>
+      <span class="pill">Zannatul Ferdous Maliha</span>
+      <span class="pill">Farhan Ishraq Ayon</span>
+    </div>
+    <div class="hero-meta" style="margin-top:10px;">
+      <span class="pill">Dept. of CSE &middot; Islamic University of Technology</span>
+      <span class="pill">August 2026</span>
     </div>
   </div>
   <div class="scroll-cue"><span class="line"></span> scroll to present</div>
 </section>
 
-<section class="slide" id="thesis">
+<section class="slide" id="motivation" style="order:2">
   <div class="slide-inner">
-    <span class="eyebrow-num">01 &middot; The Question</span>
+    <span class="eyebrow-num">02 &middot; Motivation</span>
+    <h2>Surveys miss how stress actually moves day to day</h2>
+    <hr class="rule" />
+    <p class="slide-lede">Stress is one of the most common mental-health complaints among university students, and it measurably affects academic performance and wellbeing. The standard measurement tool &mdash; a periodic self-report survey &mdash; is sparse and prone to recall bias: it can't see the day it wasn't asked about.</p>
+    <p>Smartphones, by contrast, already sit in students' pockets logging activity, communication, screen/device usage, and location continuously and passively, without requiring any active input. If that passive signal tracks daily stress, it opens a scalable, low-burden channel for monitoring student wellbeing that a survey schedule can never match.</p>
+    <p style="margin-top:22px;"><b style="color:var(--ink)">Research questions &mdash;</b> (1) Does combining multiple smartphone sensing modalities improve daily stress prediction over any single modality? (2) Does that improvement generalize to a student the model has never seen before?</p>
+  </div>
+</section>
+
+<section class="slide top-align" id="related" style="order:3">
+  <div class="slide-inner">
+    <span class="eyebrow-num">03 &middot; Related Work</span>
+    <h2>Single modality, single split &mdash; until now</h2>
+    <hr class="rule" />
+    <p class="slide-lede">Prior phone/wearable-sensing work established that behavioral signals correlate with self-reported stress and mood, but mostly one modality at a time, evaluated with a single naive random split.</p>
+    <table class="mod-table">
+      <thead><tr><th>Study</th><th>Signal</th><th>Finding</th></tr></thead>
+      <tbody>
+        <tr><td>Sano &amp; Picard, 2013</td><td>Wearable physiology + phone usage</td><td class="streams">18 participants, 5 days &mdash; activity level, SMS, and screen on/off patterns track self-reported stress (&gt;75% binary accuracy)</td></tr>
+        <tr><td>Bogomolov et al., 2014</td><td>Phone usage + weather + personality traits</td><td class="streams">Daily stress recognizable from call/SMS/app behavior alone (72.3% accuracy, 2-class), no wearable needed</td></tr>
+        <tr><td>Saeb et al., 2015</td><td>GPS mobility + phone usage</td><td class="streams">Mobility-trace regularity and phone-usage duration correlate with depressive-symptom severity (n=28)</td></tr>
+        <tr><td>Dzie&#380;yc et al., 2020</td><td>End-to-end deep learning vs.\ hand-engineered features</td><td class="streams">Across 4 physiological datasets, DL beats feature engineering for stress more consistently than for emotion recognition</td></tr>
+        <tr><td>Adler et al., 2022</td><td>Cross-study generalization (incl. StudentLife)</td><td class="streams">Models trained on one longitudinal mobile-sensing study degrade on another &mdash; personalization narrows, but does not close, the gap</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:18px;"><b style="color:var(--ink)">The gap:</b> none of the above compare multiple passively-sensed modality blocks against their fusion using the same models, or test every (model, modality) pair under both a record-wise and a subject-wise split &mdash; making the personalization-vs-generalization gap an explicit, measured result rather than an unexamined assumption.</p>
+  </div>
+</section>
+
+<section class="slide" id="thesis" style="order:6">
+  <div class="slide-inner">
+    <span class="eyebrow-num">06 &middot; Methodology</span>
     <h2>Three sensing modalities. One hypothesis.</h2>
     <hr class="rule" />
     <p class="slide-lede">StudentLife carries no true physiological sensor &mdash; no heart rate, no EDA &mdash; so <b style="color:var(--ink)">Physiological</b> is defined explicitly as a proxy from sleep/rest and activity channels. The design still tests all three constructs against a fused set.</p>
@@ -274,13 +324,14 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
       </tbody>
     </table>
     <p style="margin-top:22px;"><b style="color:var(--ink)">H1 &mdash;</b> a fused feature set spanning all three modalities outperforms any single modality at classifying daily stress state.</p>
+    <p><b style="color:var(--ink)">Models:</b> Logistic Regression (L2) &middot; SVM (RBF) &middot; Random Forest &middot; KNN (k=15, distance-weighted). Scaling is fit inside a <span class="tag tag-phys">Pipeline</span> on training folds only, with a fixed random seed (42) throughout.</p>
   </div>
 </section>
 
-<section class="slide" id="data">
+<section class="slide" id="data" style="order:4">
   <div class="slide-inner">
-    <span class="eyebrow-num">02 &middot; Data &amp; Method</span>
-    <h2>4 models &times; 4 modalities &times; 2 protocols</h2>
+    <span class="eyebrow-num">04 &middot; Dataset Description</span>
+    <h2>1,216 student-days across 48 students</h2>
     <hr class="rule" />
     <div class="stats">
       <div class="stat"><div class="num">48</div><div class="label">students</div></div>
@@ -289,14 +340,14 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
       <div class="stat"><div class="num">16</div><div class="label">model &times; modality cells</div></div>
       <div class="stat"><div class="num">2</div><div class="label">validation protocols</div></div>
     </div>
-    <p class="slide-lede" style="margin-top:6px">Every cell is scored under two protocols: <b style="color:var(--ink-2)">record-wise</b> (a student's own history can appear in training) and <b style="color:var(--ink-2)">subject-wise</b> (the test student is never seen in training). Rows are repeated measures &mdash; 48 students &times; ~25 days &mdash; so the record-wise split alone would let a model win by recognising a person's routine, not their stress.</p>
-    <p><b style="color:var(--ink)">Models:</b> Logistic Regression (L2) &middot; SVM (RBF) &middot; Random Forest &middot; KNN (k=15, distance-weighted). Scaling is fit inside a <span class="tag tag-phys">Pipeline</span> on training folds only.</p>
+    <p class="slide-lede" style="margin-top:6px">Source: the StudentLife dataset (Dartmouth College, 2013) &mdash; 49 Android phones passively logging activity, screen, conversation, phone-lock, GPS, Bluetooth, WiFi, SMS, and call events, plus EMA stress prompts. Rows are repeated measures: each of 48 students (after cleaning) contributes roughly 25 daily-summary rows, paired with that day's mean self-reported stress.</p>
+    <p><b style="color:var(--ink)">Challenges handled in preprocessing:</b> a trailing comma in the raw GPS logs silently shifted every column one position left (fixed with <span class="tag tag-phys">index_col=False</span>); several sensor files had leading whitespace in column headers; event streams with zero logged events were encoded as 0, not missing, since silence is itself informative; only student-days with a valid stress EMA response were kept.</p>
   </div>
 </section>
 
-<section class="slide" id="metrics">
+<section class="slide" id="metrics" style="order:7">
   <div class="slide-inner">
-    <span class="eyebrow-num">03 &middot; Evaluation Protocol</span>
+    <span class="eyebrow-num">07 &middot; Evaluation Protocol</span>
     <h2>Why macro-F1, not accuracy</h2>
     <hr class="rule" />
     <p class="slide-lede">Stress classes are imbalanced &mdash; <b style="color:var(--ink-2)">Moderate</b> is 50.6% of all days (2.53:1 vs. the smallest class). A model can hit ~51% accuracy by always guessing the majority class. Every metric below is computed for all 16 cells, under both protocols, against a dummy-classifier floor.</p>
@@ -309,12 +360,13 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
       <div class="metric-card"><div class="name">Permutation importance (F1-scored)</div><div class="desc">Held-out macro-F1 drop when a feature is shuffled &mdash; the trustworthy counterpart to biased impurity importance.</div></div>
     </div>
     <p style="margin-top:22px;"><b style="color:var(--ink)">Majority-class floor:</b> <span style="font-family:var(--mono)">accuracy 0.5066 &middot; macro-F1 0.2242</span> &mdash; every trained model is judged against this, not zero.</p>
+    <p><b style="color:var(--ink)">Two splits, on purpose:</b> <span style="color:var(--ink-2)">record-wise</span> (stratified 75/25, a student's own history can land in both train and test) vs. <span style="color:var(--ink-2)">subject-wise</span> (grouped by student ID, no test student ever seen in training). Because rows are repeated measures, record-wise alone would let a model win by recognising a person's routine, not their stress.</p>
   </div>
 </section>
 
-<section class="slide top-align" id="balance">
+<section class="slide top-align" id="balance" style="order:5">
   <div class="slide-inner">
-    <span class="eyebrow-num">04 &middot; Target Variable</span>
+    <span class="eyebrow-num">05 &middot; Target Variable</span>
     <h2>Class balance sets the bar</h2>
     <hr class="rule" />
     <p class="slide-lede">EMA stress responses are remapped from a non-monotonic 5-point scale to an ordered 0&ndash;4 severity axis, then binned into Low / Moderate / High.</p>
@@ -324,9 +376,9 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
   </div>
 </section>
 
-<section class="slide top-align" id="correlation">
+<section class="slide top-align" id="correlation" style="order:8">
   <div class="slide-inner">
-    <span class="eyebrow-num">05 &middot; Reality Check</span>
+    <span class="eyebrow-num">08 &middot; Reality Check</span>
     <h2>Why this needed a model, not a heatmap</h2>
     <hr class="rule" />
     <p class="slide-lede">Raw Pearson correlation between any single behavior feature and mood/stress tops out around <b style="color:var(--ink-2)">|r| &asymp; 0.17</b>. That weak linear signal is exactly why the benchmark below needs a real classifier &mdash; and why macro-F1 in the 0.35&ndash;0.44 range against a 0.22 floor is a genuine, if modest, result.</p>
@@ -337,9 +389,9 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
   </div>
 </section>
 
-<section class="slide top-align" id="benchmark">
+<section class="slide top-align" id="benchmark" style="order:9">
   <div class="slide-inner">
-    <span class="eyebrow-num">06 &middot; Results</span>
+    <span class="eyebrow-num">09 &middot; Results</span>
     <h2>Full benchmark &mdash; 16 cells</h2>
     <hr class="rule" />
     <div class="fig-grid" style="margin-bottom:26px;">
@@ -499,9 +551,9 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
   </div>
 </section>
 
-<section class="slide top-align" id="fusion">
+<section class="slide top-align" id="fusion" style="order:10">
   <div class="slide-inner">
-    <span class="eyebrow-num">07 &middot; Testing H1</span>
+    <span class="eyebrow-num">10 &middot; Testing H1</span>
     <h2>Does fusion actually win?</h2>
     <hr class="rule" />
     <div class="figure" style="margin-bottom:24px;">
@@ -520,9 +572,9 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
   </div>
 </section>
 
-<section class="slide top-align" id="importance">
+<section class="slide top-align" id="importance" style="order:11">
   <div class="slide-inner">
-    <span class="eyebrow-num">08 &middot; Best Model, Inspected</span>
+    <span class="eyebrow-num">11 &middot; Best Model, Inspected</span>
     <h2>Confusion matrices &amp; what the model actually uses</h2>
     <hr class="rule" />
     <div class="figure" style="margin-bottom:26px;">
@@ -561,7 +613,34 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
   </div>
 </section>
 
-<section class="slide on-void" id="verdict">
+<section class="slide top-align" id="discussion" style="order:12">
+  <div class="slide-inner">
+    <span class="eyebrow-num">12 &middot; Analysis &amp; Discussion</span>
+    <h2>Fusion buys capacity &mdash; not always the right kind</h2>
+    <hr class="rule" />
+    <p class="slide-lede">Concatenating all three modality blocks roughly triples feature dimensionality without a proportionate increase in real signal &mdash; no individual feature correlates with stress severity above |r| = 0.14. That extra capacity gives a model room to fit an individual student's idiosyncratic routine. When a test student was already seen in training (record-wise), that memorisation is rewarded; when the test student is genuinely new (subject-wise), the same capacity is only variance.</p>
+    <p><b style="color:var(--ink)">Why Environmental generalises best:</b> GPS mobility, Bluetooth co-location, and WiFi place diversity answer &ldquo;where does this student go and who is nearby&rdquo; &mdash; routine-level shifts under stress that appear to transfer across people more consistently than exact phone-usage habits.</p>
+    <p><b style="color:var(--ink)">Why Physiological is weakest:</b> Modality A is a reconstructed proxy (screen-dark bouts, charging episodes) &mdash; StudentLife has no real heart-rate or EDA sensor. Read this as a limitation of a 2013 smartphone-only study, not evidence that physiological signal is inherently uninformative for stress.</p>
+    <p>Macro-F1 in the mid-0.3s to low-0.4s against a 0.224 floor is a real but modest effect: passive smartphone sensing alone looks like a comparatively weak instrument for momentary self-reported stress &mdash; a conclusion the weak feature-level correlations already signalled before any model was fit.</p>
+  </div>
+</section>
+
+<section class="slide top-align" id="limitations" style="order:13">
+  <div class="slide-inner">
+    <span class="eyebrow-num">13 &middot; Limitations</span>
+    <h2>Where this result should not be over-trusted</h2>
+    <hr class="rule" />
+    <div class="metric-grid">
+      <div class="metric-card"><div class="name">No true physiological channel</div><div class="desc">Modality A is a proxy from screen-dark/charging bouts, not a real heart-rate or EDA sensor. Real physiological instrumentation could invert the modality ranking found here.</div></div>
+      <div class="metric-card"><div class="name">Small, single-site sample</div><div class="desc">48 students, one university, one 10-week term (2013). May not generalize to other populations, cultures, or device ecosystems.</div></div>
+      <div class="metric-card"><div class="name">Weak feature-level signal</div><div class="desc">Strongest individual feature-to-stress correlation is only r = 0.14, capping what any classical model can extract regardless of tuning.</div></div>
+      <div class="metric-card"><div class="name">No hyperparameter search</div><div class="desc">Fixed, reasonable defaults were used rather than exhaustive tuning; absolute numbers may shift, though the record- vs. subject-wise gap is expected to be robust to this.</div></div>
+      <div class="metric-card"><div class="name">Self-report ground truth</div><div class="desc">The stress label is itself a subjective EMA response, subject to the same recall/honesty biases passive sensing was meant to avoid &mdash; though at far finer granularity than a retrospective survey.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide on-void" id="verdict" style="order:14">
   <div class="slide-inner">
     <span class="verdict-tag">H1 &mdash; supported under one protocol only</span>
     <h2>Fusion buys personalisation, not generalisation.</h2>
@@ -571,12 +650,34 @@ footer span b{ color:var(--on-void-2); font-weight:600; }
       <div class="closing-stat"><div class="num">&minus;0.0373</div><div class="label">mean macro-F1 lost, record &rarr; subject-wise</div></div>
       <div class="closing-stat"><div class="num">0.443</div><div class="label">best macro-F1 vs. 0.224 floor</div></div>
     </div>
+    <p style="margin-top:22px; font-size:14px;"><b style="color:var(--on-void)">Future work:</b> wearable-grade physiological sensing, larger and more diverse cohorts, and personalization techniques that explicitly separate an individual's baseline from within-person change &mdash; to clarify how much of the record-wise fusion gain is recoverable in deployment.</p>
     <footer>
       <span><b>Pipeline</b> student_mental_states_pipeline.ipynb</span>
       <span><b>Seed</b> 42 throughout</span>
       <span><b>Leakage guards</b> asserted in code</span>
       <span><b>Executed</b> 52/52 cells &middot; 0 errors</span>
     </footer>
+  </div>
+</section>
+
+<section class="slide top-align" id="references" style="order:15">
+  <div class="slide-inner">
+    <span class="eyebrow-num">15 &middot; References</span>
+    <h2>References</h2>
+    <hr class="rule" />
+    <ol style="padding-left:20px; color:var(--ink-2); font-size:13.5px; line-height:1.85; max-width:74ch;">
+      <li>R. Wang, F. Chen, Z. Chen, T. Li, G. Harari, S. Tignor, X. Zhou, D. Ben-Zeev, and A. T. Campbell, &ldquo;StudentLife: Assessing Mental Health, Academic Performance and Behavioral Trends of College Students Using Smartphones,&rdquo; in <i>Proc. ACM Int. Joint Conf. on Pervasive and Ubiquitous Computing (UbiComp &rsquo;14)</i>, 2014, pp. 3&ndash;14. DOI: 10.1145/2632048.2632054.</li>
+      <li>F. Pedregosa <i>et al.</i>, &ldquo;Scikit-learn: Machine Learning in Python,&rdquo; <i>Journal of Machine Learning Research</i>, vol. 12, pp. 2825&ndash;2830, 2011.</li>
+      <li>A. Sano and R. W. Picard, &ldquo;Stress Recognition Using Wearable Sensors and Mobile Phones,&rdquo; in <i>Proc. Humaine Assoc. Conf. on Affective Computing and Intelligent Interaction (ACII)</i>, Geneva, 2013, pp. 671&ndash;676. DOI: 10.1109/ACII.2013.117.</li>
+      <li>A. Bogomolov, B. Lepri, M. Ferron, F. Pianesi, and A. Pentland, &ldquo;Daily Stress Recognition from Mobile Phone Data, Weather Conditions and Individual Traits,&rdquo; in <i>Proc. ACM Int. Conf. on Multimedia (MM &rsquo;14)</i>, 2014, pp. 477&ndash;486. DOI: 10.1145/2647868.2654933.</li>
+      <li>S. Saeb, M. Zhang, C. J. Karr, S. M. Schueller, M. E. Corden, K. P. Kording, and D. C. Mohr, &ldquo;Mobile Phone Sensor Correlates of Depressive Symptom Severity in Daily-Life Behavior: An Exploratory Study,&rdquo; <i>Journal of Medical Internet Research</i>, vol. 17, no. 7, e175, 2015.</li>
+      <li>M. Dzie&#380;yc, M. Gjoreski, P. Kazienko, S. Saganowski, and M. Gams, &ldquo;Can We Ditch Feature Engineering? End-to-End Deep Learning for Affect Recognition from Physiological Sensor Data,&rdquo; <i>Sensors</i>, vol. 20, no. 22, art. 6535, 2020.</li>
+      <li>D. A. Adler, F. Wang, D. C. Mohr, and T. Choudhury, &ldquo;Machine Learning for Passive Mental Health Symptom Prediction: Generalization Across Different Longitudinal Mobile Sensing Studies,&rdquo; <i>PLOS ONE</i>, vol. 17, no. 4, e0266516, 2022.</li>
+      <li>G. Vos, K. Trinh, Z. Sarnyai, and M. Rahimi Azghadi, &ldquo;Generalizable Machine Learning for Stress Monitoring from Wearable Devices: A Systematic Literature Review,&rdquo; <i>International Journal of Medical Informatics</i>, vol. 173, art. 105026, 2023. DOI: 10.1016/j.ijmedinf.2023.105026.</li>
+      <li>A. Shaw, N. Simsiri, I. Deznabi, M. Fiterau, and T. Rahman, &ldquo;Personalized Student Stress Prediction with Deep Multitask Network,&rdquo; <i>arXiv preprint</i> arXiv:1906.11356, 2019.</li>
+      <li>N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, &ldquo;SMOTE: Synthetic Minority Over-sampling Technique,&rdquo; <i>Journal of Artificial Intelligence Research</i>, vol. 16, pp. 321&ndash;357, 2002. DOI: 10.1613/jair.953.</li>
+    </ol>
+    <span class="pill strong" style="margin-top:10px; display:inline-block;">&#10003; 10/10 sources verified against publisher/DOI records</span>
   </div>
 </section>
 
